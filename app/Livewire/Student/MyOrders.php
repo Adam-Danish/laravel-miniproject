@@ -7,6 +7,7 @@ use App\Models\Order;
 use DomainException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -41,7 +42,7 @@ class MyOrders extends Component
 
     public function render(): View
     {
-        $orders = Order::with(['stall', 'orderItems.foodItem'])->where('user_id', auth()->id())->latest()->get();
+        $orders = Order::with(['stall', 'orderItems.foodItem'])->where('user_id', Auth::id())->latest()->get();
         $selectedOrder = $this->selectedOrderId ? $orders->firstWhere('id', $this->selectedOrderId) : $orders->first();
 
         return view('livewire.student.my-orders', ['orders' => $orders, 'selectedOrder' => $selectedOrder]);
